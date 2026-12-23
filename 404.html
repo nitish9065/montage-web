@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    The page's base path. `flutter build web --base-href /montage/` (as
+    scripts/web.sh does for GitHub Pages) replaces it.
+  -->
+  <base href="/montage-web/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Montage: a video editor for Reels and Shorts, in your browser.">
+  <meta name="theme-color" content="#0F0D17">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Montage">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <title>Montage</title>
+  <style>
+    html, body { background: #0F0D17; margin: 0; height: 100%; }
+    /* Shown until the app draws its first frame. */
+    #loading {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px;
+      font: 600 15px system-ui, -apple-system, sans-serif; color: #A9A3BF;
+    }
+    #loading img { width: 88px; height: 88px; border-radius: 22px; animation: breathe 1.6s ease-in-out infinite; }
+    @keyframes breathe { 50% { transform: scale(0.94); opacity: 0.8; } }
+  </style>
+</head>
+<body>
+  <div id="loading"><img src="icons/Icon-192.png" alt=""><span>Opening Montage…</span></div>
+  <!-- The export in a browser: plays the edit onto a canvas and records it. -->
+  <script src="montage_export.js"></script>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var l = document.getElementById('loading');
+      if (l) l.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
